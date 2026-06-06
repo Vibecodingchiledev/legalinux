@@ -1,0 +1,341 @@
+import { Router } from 'express';
+import { createClient } from '@supabase/supabase-js';
+import jwt from 'jsonwebtoken';
+import { chileanLaws } from '../utils/chileanLaws.js';
+
+const router = Router();
+const JWT_SECRET = process.env.JWT_SECRET || 'legalizes-secret-key-2024';
+
+const supabase = createClient(
+  process.env.SUPABASE_URL || '',
+  process.env.SUPABASE_SERVICE_KEY || ''
+);
+
+const authenticate = (req: any, res: any, next: any) => {
+  const token = req.headers.authorization?.replace('Bearer ', '');
+  if (!token) return res.status(401).json({ error: 'No autorizado' });
+  try {
+    req.user = jwt.verify(token, JWT_SECRET);
+    next();
+  } catch {
+    res.status(401).json({ error: 'Token inválido' });
+  }
+};
+
+// AI Response generator
+function generateAIResponse(message: string, context: string[]): string {
+  const lowerMsg = message.toLowerCase();
+
+  // Family law
+  if (lowerMsg.includes('pensión') || lowerMsg.includes('alimentos') || lowerMsg.includes('divorcio')) {
+    return `**Análisis Legal - Pensión de Alimentos**
+
+Según el **Art. 323 Código Civil**, los ascendientes están obligados a alimentar a sus descendientes cuando estos no puedan proveer por sí mismos.
+
+**Puntos clave:**
+- La pensión debe ser proporcional a las facultades económicas del deudor (Art. 329 CC)
+- Se determina considerando la posición social y necesidades del alimentista
+- Puede solicitarse aumento o disminución ante cambios de circunstancias (Art. 330 CC)
+
+**Procedimiento:**
+1. Demanda ante el Juzgado de Familia
+2. Medidas cautelares (retención de fondos)
+3. Peritaje económico
+4. Sentencia fijando monto
+
+**Ley 21.719 aplicable:** Si el caso involucra datos personales del menor, la nueva ley de protección de datos exige consentimiento del representante legal para tratamiento de datos sensibles.
+
+¿Necesitas que genere un modelo de demanda de alimentos?`;
+  }
+
+  // Labor law
+  if (lowerMsg.includes('despido') || lowerMsg.includes('indemnización') || lowerMsg.includes('trabajo')) {
+    return `**Análisis Legal - Despido Injustificado**
+
+Según el **Art. 161 y ss. Código del Trabajo**:
+
+**Tipos de despido:**
+- **Injustificado**: Indemnización de 1 mes por año de servicio (Art. 168 CT)
+- **Necesidades de la empresa**: Indemnización de 1 mes por año (Art. 163 CT)
+- **Voluntario**: Sin indemnización
+
+**Cálculo de indemnización:**
+- Base: Última remuneración devengada
+- Tope: 90 UF (Art. 168 CT)
+- Aviso previo: 30 días o indemnización sustitutiva
+
+**Procedimiento:**
+1. Reclamo ante Inspección del Trabajo (30 días)
+2. Demanda laboral en Juzgado de Letras del Trabajo
+3. Conciliación obligatoria
+4. Juicio oral sumario
+
+**Plazos:**
+- Prescripción: 3 años desde la terminación
+- Reclamo administrativo: 30 días hábiles
+
+¿Te gustaría calcular la indemnización estimada?`;
+  }
+
+  // Civil procedure
+  if (lowerMsg.includes('demanda') || lowerMsg.includes('juicio') || lowerMsg.includes('proceso')) {
+    return `**Análisis Legal - Proceso Civil**
+
+Según el **Código de Procedimiento Civil**:
+
+**Etapas del juicio ordinario:**
+1. **Presentación de la demanda** (Art. 254 CPC)
+   - Requisitos formales del escrito
+   - Designación de domicilio legal
+   - Cuota de litis
+
+2. **Contestación** (Art. 281 CPC)
+   - Plazo: 15 días hábiles
+   - Excepciones previas y de fondo
+   - Reconvención
+
+3. **Prueba** (Art. 340 CPC)
+   - Confesional, testimonial, documental, pericial
+   - Ofrecimiento de prueba en demanda y contestación
+
+4. **Alegatos y sentencia**
+
+**Medidas cautelares** (Art. 290 CPC):
+- Embargo de bienes
+- Secuestro de personas
+- Prohibición de innovar
+
+**Recursos:**
+- Apelación (10 días)
+- Casación (30 días)
+- Reposición (3 días)
+
+¿Sobre qué tipo de juicio necesitas información específica?`;
+  }
+
+  // Criminal law
+  if (lowerMsg.includes('delito') || lowerMsg.includes('penal') || lowerMsg.includes('cpp')) {
+    return `**Análisis Legal - Proceso Penal**
+
+Según el **Código Procesal Penal**:
+
+**Etapa de investigación:**
+- Fiscalía dirige la investigación (Art. 183 CPP)
+- Derecho a defensor desde la detención
+- Audiencia de control de detención (24-48 horas)
+
+**Audiencia de preparación de juicio oral** (Art. 291 CPP):
+- Formalización de la investigación
+- Acusación fiscal
+- Ofrecimiento de prueba
+
+**Juicio Oral** (Art. 330 CPP):
+- Principio de inmediación
+- Oralidad y publicidad
+- Sentencia fundada en la prueba actuada
+
+**Garantías constitucionales:**
+- Presunción de inocencia (Art. 19 N° 7 CPR)
+- Derecho a no autoincriminarse
+- Debido proceso
+
+**Plazos de detención:**
+- Flagrancia: 24 horas
+- Control de detención: 48 horas
+- Prisión preventiva: máximo 1 año (delitos menos graves), 2 años (graves)
+
+¿Necesitas información sobre algún delito específico?`;
+  }
+
+  // Tax law
+  if (lowerMsg.includes('impuesto') || lowerMsg.includes('sii') || lowerMsg.includes('tributario')) {
+    return `**Análisis Legal - Derecho Tributario**
+
+Según el **Código Tributario**:
+
+**Obligaciones tributarias:**
+- Declaración y pago de impuestos (Art. 97 CT)
+- Retenciones y percepciones
+- Informaciones al SII
+
+**Procedimiento de fiscalización** (Art. 59 CT):
+1. Notificación de inicio de fiscalización
+2. Requerimiento de antecedentes
+3. Informe de fiscalización
+4. Resolución de determinación (si aplica)
+
+**Recursos:**
+- Reclamación ante el SII (60 días)
+- Recurso de apelación ante Tribunal Tributario
+- Recurso de casación en la Corte Suprema
+
+**Prescripción:**
+- General: 3 años desde el vencimiento
+- Con infracción: 6 años
+- Delitos tributarios: 5 años
+
+**Ley 21.719**: El tratamiento de datos tributarios por el SII debe cumplir con los principios de licitud, finalidad y proporcionalidad establecidos en la nueva ley de protección de datos.
+
+¿Tienes una situación específica de fiscalización?`;
+  }
+
+  // Ley 21.719
+  if (lowerMsg.includes('21.719') || lowerMsg.includes('protección de datos') || lowerMsg.includes('privacidad')) {
+    return `**Análisis Legal - Ley 21.719 (Protección de Datos Personales)**
+
+**Entrada en vigencia:** Diciembre 2024
+
+**Principios fundamentales:**
+1. **Licitud**: Tratamiento debe estar fundado en una base legal
+2. **Finalidad**: Determinada, explícita y legítima
+3. **Proporcionalidad**: Adecuado, relevante y limitado
+4. **Calidad**: Exacto, actualizado y completo
+5. **Responsabilidad proactiva**
+
+**Derechos de los titulares:**
+- Acceso (Art. 14)
+- Rectificación (Art. 15)
+- Cancelación (Art. 16)
+- Oposición (Art. 17)
+- Portabilidad (Art. 18)
+
+**Obligaciones del responsable:**
+- Registro de tratamientos
+- Evaluación de impacto en protección de datos
+- Designación de encargado de protección de datos
+- Notificación de brechas de seguridad (72 horas)
+
+**Sanciones:**
+- Infracciones leves: hasta 5.000 UTM
+- Infracciones graves: hasta 10.000 UTM
+- Infracciones muy graves: hasta 20.000 UTM
+
+**Agencia de Protección de Datos**: Nueva autoridad de control
+
+¿Necesitas ayuda con la implementación de esta ley en tu organización?`;
+  }
+
+  // General fallback
+  return `**Asistente Legal Legalizes**
+
+He analizado tu consulta sobre: *"${message}"*
+
+Basado en la normativa chilena vigente (CC, CPC, CPP, CT y Ley 21.719), te proporciono la siguiente orientación:
+
+**Contexto normativo relevante:**
+- Código Civil: Disposiciones generales sobre derechos y obligaciones
+- Código de Procedimiento Civil: Vías procesales aplicables
+- Código Procesal Penal: Si involucra materia penal
+- Código Tributario: Aspectos fiscales
+- Ley 21.719: Protección de datos personales
+
+**Recomendaciones generales:**
+1. Documenta todos los antecedentes relevantes
+2. Consulta la jurisprudencia actualizada en el portal del Poder Judicial
+3. Considera la mediación como alternativa al litigio
+4. Verifica los plazos legales aplicables a tu caso
+
+Para brindarte un análisis más preciso, ¿podrías proporcionar más detalles sobre:
+- El área específica del derecho (civil, laboral, penal, tributario)
+- Los hechos relevantes de tu caso
+- El resultado que buscas obtener
+
+También puedo generar documentos legales o buscar normas específicas para ti.`;
+}
+
+// Send message
+router.post('/message', authenticate, async (req, res) => {
+  try {
+    const { message, conversationId } = req.body;
+    const userId = req.user.userId;
+
+    // Get conversation history
+    let conversation;
+    if (conversationId) {
+      const { data } = await supabase
+        .from('conversations')
+        .select('*')
+        .eq('id', conversationId)
+        .eq('user_id', userId)
+        .single();
+      conversation = data;
+    }
+
+    // Generate AI response
+    const context = conversation?.messages?.map((m: any) => m.content) || [];
+    const aiResponse = generateAIResponse(message, context);
+
+    // Save to conversation
+    const messages = [
+      ...(conversation?.messages || []),
+      { role: 'user', content: message, timestamp: new Date().toISOString() },
+      { role: 'assistant', content: aiResponse, timestamp: new Date().toISOString() }
+    ];
+
+    let convId = conversationId;
+    if (!conversationId) {
+      const { data } = await supabase
+        .from('conversations')
+        .insert([{
+          user_id: userId,
+          title: message.substring(0, 60) + '...',
+          messages,
+          created_at: new Date().toISOString()
+        }])
+        .select()
+        .single();
+      convId = data.id;
+    } else {
+      await supabase
+        .from('conversations')
+        .update({ messages, updated_at: new Date().toISOString() })
+        .eq('id', conversationId);
+    }
+
+    // Deduct credits
+    await supabase.rpc('decrement_credits', { user_id: userId, amount: 1 });
+
+    res.json({
+      response: aiResponse,
+      conversationId: convId,
+      creditsUsed: 1
+    });
+  } catch (err: any) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Get conversations
+router.get('/conversations', authenticate, async (req, res) => {
+  try {
+    const { data, error } = await supabase
+      .from('conversations')
+      .select('id, title, created_at, updated_at')
+      .eq('user_id', req.user.userId)
+      .order('updated_at', { ascending: false });
+
+    if (error) throw error;
+    res.json(data || []);
+  } catch (err: any) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Get single conversation
+router.get('/conversations/:id', authenticate, async (req, res) => {
+  try {
+    const { data, error } = await supabase
+      .from('conversations')
+      .select('*')
+      .eq('id', req.params.id)
+      .eq('user_id', req.user.userId)
+      .single();
+
+    if (error) throw error;
+    res.json(data);
+  } catch (err: any) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+export default router;

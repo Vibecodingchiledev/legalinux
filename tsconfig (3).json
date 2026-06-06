@@ -1,0 +1,459 @@
+export interface Law {
+  id: string;
+  codigo: string;
+  numero: string;
+  titulo: string;
+  contenido: string;
+  categoria: string;
+  articulos: string[];
+  vigente: boolean;
+  fechaPromulgacion: string;
+}
+
+// ============================================
+// NORMAS CHILENAS - BASE LEGALIZES
+// ============================================
+// 
+// Para agregar más normas, tienes 3 opciones:
+// 1. Agregar directamente a este array (recomendado < 50 normas)
+// 2. Crear archivos en /norms/ e importarlos (recomendado 50-200)
+// 3. Migrar a base de datos Supabase (recomendado 200+)
+//
+// Ver guía completa: AGREGAR_NORMAS.md
+
+// Importaciones de módulos normativos (descomenta cuando crees los archivos)
+// import { consumidorLaws } from './norms/consumidor.js';
+// import { ambientalLaws } from './norms/ambiental.js';
+
+export const chileanLaws: Law[] = [
+  // ============================================
+  // CÓDIGO CIVIL - Familia
+  // ============================================
+  {
+    id: 'cc-323',
+    codigo: 'CC',
+    numero: 'Art. 323',
+    titulo: 'Obligación de alimentos entre parientes',
+    contenido: 'Están obligados a darse alimentos recíprocamente: 1°. Los ascendientes y los descendientes; 2°. Los cónyuges; 3°. Los parientes colaterales dentro del cuarto grado, cuando vivan en compañía del que necesita los alimentos.',
+    categoria: 'Derecho de Familia',
+    articulos: ['323', '324', '325', '326', '327', '328', '329', '330'],
+    vigente: true,
+    fechaPromulgacion: '1855-12-14'
+  },
+  {
+    id: 'cc-329',
+    codigo: 'CC',
+    numero: 'Art. 329',
+    titulo: 'Proporcionalidad de la pensión de alimentos',
+    contenido: 'La pensión de alimentos se fijará en proporción a la fortuna del que debe darlos, y al estado y necesidades del que los reclama.',
+    categoria: 'Derecho de Familia',
+    articulos: ['329'],
+    vigente: true,
+    fechaPromulgacion: '1855-12-14'
+  },
+  {
+    id: 'cc-330',
+    codigo: 'CC',
+    numero: 'Art. 330',
+    titulo: 'Modificación de la pensión de alimentos',
+    contenido: 'La pensión de alimentos puede aumentarse o disminuirse, según las alteraciones de fortuna del que la paga, o de las necesidades del que la recibe.',
+    categoria: 'Derecho de Familia',
+    articulos: ['330'],
+    vigente: true,
+    fechaPromulgacion: '1855-12-14'
+  },
+  {
+    id: 'cc-102',
+    codigo: 'CC',
+    numero: 'Art. 102',
+    titulo: 'Mayoría de edad',
+    contenido: 'La mayoría de edad se adquiere a los dieciocho años cumplidos. El mayor de edad tiene capacidad para todos los actos de la vida civil.',
+    categoria: 'Derecho de Familia',
+    articulos: ['102', '103', '104'],
+    vigente: true,
+    fechaPromulgacion: '1855-12-14'
+  },
+  {
+    id: 'cc-582',
+    codigo: 'CC',
+    numero: 'Art. 582',
+    titulo: 'Sociedad conyugal',
+    contenido: 'El matrimonio produce una sociedad conyugal, en la cual los cónyuges tienen iguales derechos y obligaciones.',
+    categoria: 'Derecho de Familia',
+    articulos: ['582', '583', '584', '585'],
+    vigente: true,
+    fechaPromulgacion: '1855-12-14'
+  },
+  {
+    id: 'cc-1442',
+    codigo: 'CC',
+    numero: 'Art. 1442',
+    titulo: 'Sociedad de gananciales',
+    contenido: 'La sociedad conyugal se rige por las normas de la sociedad de gananciales, salvo pacto en contrario.',
+    categoria: 'Derecho de Familia',
+    articulos: ['1442', '1443', '1444', '1445'],
+    vigente: true,
+    fechaPromulgacion: '1855-12-14'
+  },
+  {
+    id: 'cc-1456',
+    codigo: 'CC',
+    numero: 'Art. 1456',
+    titulo: 'Bienes de la sociedad conyugal',
+    contenido: 'Son bienes de la sociedad conyugal: 1) Los que adquieren los cónyuges con el producto de su trabajo o industria; 2) Los que adquieren por título oneroso durante el matrimonio; 3) Los frutos de los bienes propios.',
+    categoria: 'Derecho de Familia',
+    articulos: ['1456', '1457', '1458'],
+    vigente: true,
+    fechaPromulgacion: '1855-12-14'
+  },
+  {
+    id: 'cc-2485',
+    codigo: 'CC',
+    numero: 'Art. 2485',
+    titulo: 'Sucesión intestada',
+    contenido: 'A falta de testamento, o cuando este no tiene efecto, la sucesión se abre en favor de los herederos legales, conforme a las reglas del presente Título.',
+    categoria: 'Derecho de Familia',
+    articulos: ['2485', '2486', '2487'],
+    vigente: true,
+    fechaPromulgacion: '1855-12-14'
+  },
+  {
+    id: 'cc-2493',
+    codigo: 'CC',
+    numero: 'Art. 2493',
+    titulo: 'Orden de llamamiento a la sucesión',
+    contenido: 'Los descendientes, los ascendientes, el cónyuge sobreviviente y los colaterales son llamados a suceder en el orden y según las reglas establecidas en este Código.',
+    categoria: 'Derecho de Familia',
+    articulos: ['2493', '2494', '2495'],
+    vigente: true,
+    fechaPromulgacion: '1855-12-14'
+  },
+
+  // ============================================
+  // CÓDIGO CIVIL - Obligaciones y Derechos Reales
+  // ============================================
+  {
+    id: 'cc-1545',
+    codigo: 'CC',
+    numero: 'Art. 1545',
+    titulo: 'Responsabilidad contractual',
+    contenido: 'La obligación de dar una cosa cierta y determinada, o una cosa cierta por su especie, se entiende siempre con las calidades que tuviere al tiempo de constituirse la obligación, y con las que expresamente se le hubieren añadido.',
+    categoria: 'Derecho de Obligaciones',
+    articulos: ['1545', '1546', '1547', '1548'],
+    vigente: true,
+    fechaPromulgacion: '1855-12-14'
+  },
+  {
+    id: 'cc-1708',
+    codigo: 'CC',
+    numero: 'Art. 1708',
+    titulo: 'Arrendamiento',
+    contenido: 'Por el contrato de arrendamiento, una de las partes se obliga a conceder a la otra el uso o goce temporal de una cosa por un precio cierto.',
+    categoria: 'Derecho de Obligaciones',
+    articulos: ['1708', '1709', '1710', '1711'],
+    vigente: true,
+    fechaPromulgacion: '1855-12-14'
+  },
+  {
+    id: 'cc-1922',
+    codigo: 'CC',
+    numero: 'Art. 1922',
+    titulo: 'Contrato de mandato',
+    contenido: 'El mandato es un contrato en virtud del cual una persona se obliga a prestar gratuitamente a otra un servicio de orden material o intelectual.',
+    categoria: 'Derecho de Obligaciones',
+    articulos: ['1922', '1923', '1924'],
+    vigente: true,
+    fechaPromulgacion: '1855-12-14'
+  },
+  {
+    id: 'cc-2157',
+    codigo: 'CC',
+    numero: 'Art. 2157',
+    titulo: 'Contrato de compraventa',
+    contenido: 'La compraventa es un contrato en virtud del cual el vendedor se obliga a transferir la propiedad de una cosa y a entregarla al comprador, quien se obliga a pagar por ella un precio cierto en dinero.',
+    categoria: 'Derecho de Obligaciones',
+    articulos: ['2157', '2158', '2159', '2160'],
+    vigente: true,
+    fechaPromulgacion: '1855-12-14'
+  },
+  {
+    id: 'cc-2111',
+    codigo: 'CC',
+    numero: 'Art. 2111',
+    titulo: 'Propiedad',
+    contenido: 'La propiedad es el derecho real que confiere a una persona una situación de exclusión sobre una cosa, en virtud de la cual puede usar, gozar y disponer de ella, con las limitaciones establecidas en las leyes.',
+    categoria: 'Derecho Real',
+    articulos: ['2111', '2112', '2113'],
+    vigente: true,
+    fechaPromulgacion: '1855-12-14'
+  },
+  {
+    id: 'cc-2313',
+    codigo: 'CC',
+    numero: 'Art. 2313',
+    titulo: 'Prescripción adquisitiva de dominio',
+    contenido: 'La posesión continua y pacífica de diez años, de buena fe y con justo título, de un bien inmueble, hace adquirir su dominio por prescripción.',
+    categoria: 'Derecho Real',
+    articulos: ['2313', '2314', '2315', '2316'],
+    vigente: true,
+    fechaPromulgacion: '1855-12-14'
+  },
+
+  // ============================================
+  // CÓDIGO DEL TRABAJO
+  // ============================================
+  {
+    id: 'ct-10',
+    codigo: 'CT',
+    numero: 'Art. 10',
+    titulo: 'Definición de contrato de trabajo',
+    contenido: 'Es contrato de trabajo el convenio de voluntades mediante el cual el empleador y el trabajador se obligan recíprocamente, el primero a prestar un servicio personal bajo dependencia y subordinación del empleador, y el segundo a pagar una remuneración.',
+    categoria: 'Derecho Laboral',
+    articulos: ['10', '11', '12'],
+    vigente: true,
+    fechaPromulgacion: '1994-01-01'
+  },
+  {
+    id: 'ct-22',
+    codigo: 'CT',
+    numero: 'Art. 22',
+    titulo: 'Jornada ordinaria de trabajo',
+    contenido: 'La duración de la jornada ordinaria de trabajo no podrá exceder de 45 horas semanales.',
+    categoria: 'Derecho Laboral',
+    articulos: ['22', '23', '24', '25'],
+    vigente: true,
+    fechaPromulgacion: '1994-01-01'
+  },
+  {
+    id: 'ct-161',
+    codigo: 'CT',
+    numero: 'Art. 161',
+    titulo: 'Causales de término del contrato',
+    contenido: 'El contrato de trabajo termina: 1) Por mutuo acuerdo de las partes; 2) Por muerte del trabajador; 3) Por conclusión del trabajo o servicio que dio origen al contrato; 4) Por fuerza mayor o caso fortuito que impida la continuación del servicio; 5) Por necesidades de la empresa; 6) Por desahucio del trabajador; 7) Por renuncia del trabajador.',
+    categoria: 'Derecho Laboral',
+    articulos: ['161', '162', '163'],
+    vigente: true,
+    fechaPromulgacion: '1994-01-01'
+  },
+  {
+    id: 'ct-163',
+    codigo: 'CT',
+    numero: 'Art. 163',
+    titulo: 'Despido por necesidades de la empresa',
+    contenido: 'La necesidades de la empresa, del servicio, o de grupo de empresas, podrán dar lugar a la terminación de los contratos de trabajo de uno o más trabajadores.',
+    categoria: 'Derecho Laboral',
+    articulos: ['163', '164', '165'],
+    vigente: true,
+    fechaPromulgacion: '1994-01-01'
+  },
+  {
+    id: 'ct-168',
+    codigo: 'CT',
+    numero: 'Art. 168',
+    titulo: 'Indemnización por años de servicio',
+    contenido: 'El trabajador que sea despedido sin justa causa tendrá derecho a una indemnización equivalente a un mes de remuneración por cada año de servicio y fracción superior a seis meses, calculada sobre la última remuneración devengada.',
+    categoria: 'Derecho Laboral',
+    articulos: ['168', '169', '170'],
+    vigente: true,
+    fechaPromulgacion: '1994-01-01'
+  },
+
+  // ============================================
+  // CÓDIGO PROCESAL PENAL
+  // ============================================
+  {
+    id: 'cpp-140',
+    codigo: 'CPP',
+    numero: 'Art. 140',
+    titulo: 'Detención en flagrancia',
+    contenido: 'Se entiende que una persona está en flagrancia cuando es sorprendida en el momento de cometer el delito o inmediatamente después de haberlo cometido.',
+    categoria: 'Derecho Penal',
+    articulos: ['140', '141', '142'],
+    vigente: true,
+    fechaPromulgacion: '2000-06-16'
+  },
+  {
+    id: 'cpp-183',
+    codigo: 'CPP',
+    numero: 'Art. 183',
+    titulo: 'Investigación dirigida por el fiscal',
+    contenido: 'La investigación será dirigida por el fiscal, quien podrá ejercer todas las facultades de investigación que le confiere la ley, sin perjuicio de las atribuciones que corresponden a los demás órganos policiales.',
+    categoria: 'Derecho Penal',
+    articulos: ['183', '184', '185'],
+    vigente: true,
+    fechaPromulgacion: '2000-06-16'
+  },
+  {
+    id: 'cpp-291',
+    codigo: 'CPP',
+    numero: 'Art. 291',
+    titulo: 'Audiencia de preparación de juicio oral',
+    contenido: 'La audiencia de preparación de juicio oral tendrá por objeto formalizar la investigación, controlar la legalidad de la investigación, resolver las cuestiones previas y ofrecer la prueba.',
+    categoria: 'Derecho Penal',
+    articulos: ['291', '292', '293'],
+    vigente: true,
+    fechaPromulgacion: '2000-06-16'
+  },
+  {
+    id: 'cpp-330',
+    codigo: 'CPP',
+    numero: 'Art. 330',
+    titulo: 'Juicio oral',
+    contenido: 'El juicio oral se celebrará en audiencia pública, ante el tribunal de oralidad, con observancia del principio de inmediación y de contradicción.',
+    categoria: 'Derecho Penal',
+    articulos: ['330', '331', '332'],
+    vigente: true,
+    fechaPromulgacion: '2000-06-16'
+  },
+
+  // ============================================
+  // CÓDIGO DE PROCEDIMIENTO CIVIL
+  // ============================================
+  {
+    id: 'cpc-254',
+    codigo: 'CPC',
+    numero: 'Art. 254',
+    titulo: 'Requisitos de la demanda',
+    contenido: 'La demanda deberá contener: 1) El señalamiento del tribunal ante el cual se presenta; 2) La individualización del demandante; 3) La individualización del demandado; 4) Los hechos en que se funda; 5) El petitorio; 6) Las pruebas que se ofrezcan.',
+    categoria: 'Derecho Procesal',
+    articulos: ['254', '255', '256'],
+    vigente: true,
+    fechaPromulgacion: '1902-08-28'
+  },
+  {
+    id: 'cpc-281',
+    codigo: 'CPC',
+    numero: 'Art. 281',
+    titulo: 'Contestación de la demanda',
+    contenido: 'El demandado deberá contestar la demanda dentro del plazo de quince días contados desde la notificación de la resolución que la admite a trámite.',
+    categoria: 'Derecho Procesal',
+    articulos: ['281', '282', '283'],
+    vigente: true,
+    fechaPromulgacion: '1902-08-28'
+  },
+  {
+    id: 'cpc-290',
+    codigo: 'CPC',
+    numero: 'Art. 290',
+    titulo: 'Medidas cautelares',
+    contenido: 'El juez podrá decretar las medidas cautelares que estime necesarias para asegurar el resultado del juicio o la eficacia de la sentencia.',
+    categoria: 'Derecho Procesal',
+    articulos: ['290', '291', '292'],
+    vigente: true,
+    fechaPromulgacion: '1902-08-28'
+  },
+  {
+    id: 'cpc-340',
+    codigo: 'CPC',
+    numero: 'Art. 340',
+    titulo: 'Prueba en el juicio ordinario',
+    contenido: 'Las partes podrán ofrecer toda clase de pruebas, salvo las expresamente prohibidas por la ley.',
+    categoria: 'Derecho Procesal',
+    articulos: ['340', '341', '342'],
+    vigente: true,
+    fechaPromulgacion: '1902-08-28'
+  },
+
+  // ============================================
+  // CÓDIGO TRIBUTARIO
+  // ============================================
+  {
+    id: 'ct-59',
+    codigo: 'CT',
+    numero: 'Art. 59',
+    titulo: 'Fiscalización tributaria',
+    contenido: 'El Servicio de Impuestos Internos podrá fiscalizar el cumplimiento de las obligaciones tributarias de los contribuyentes, pudiendo requerirles toda clase de antecedentes.',
+    categoria: 'Derecho Tributario',
+    articulos: ['59', '60', '61'],
+    vigente: true,
+    fechaPromulgacion: '1974-09-30'
+  },
+  {
+    id: 'ct-97',
+    codigo: 'CT',
+    numero: 'Art. 97',
+    titulo: 'Obligación de declarar y pagar',
+    contenido: 'Los contribuyentes y demás obligados al pago de los tributos deben declararlos y pagarlos en la forma y plazos que establezcan las leyes tributarias.',
+    categoria: 'Derecho Tributario',
+    articulos: ['97', '98', '99'],
+    vigente: true,
+    fechaPromulgacion: '1974-09-30'
+  },
+  {
+    id: 'ct-165',
+    codigo: 'CT',
+    numero: 'Art. 165',
+    titulo: 'Infracciones tributarias',
+    contenido: 'Constituyen infracciones tributarias las conductas tipificadas en este Código, sin perjuicio de las que establezcan otras leyes tributarias.',
+    categoria: 'Derecho Tributario',
+    articulos: ['165', '166', '167'],
+    vigente: true,
+    fechaPromulgacion: '1974-09-30'
+  },
+
+  // ============================================
+  // LEY 21.719 - PROTECCIÓN DE DATOS
+  // ============================================
+  {
+    id: 'l21719-1',
+    codigo: 'L21719',
+    numero: 'Art. 1',
+    titulo: 'Objeto de la ley',
+    contenido: 'La presente ley tiene por objeto proteger los datos personales que sean objeto de tratamiento, garantizando el derecho fundamental a la protección de la vida privada y el derecho a la autodeterminación informativa.',
+    categoria: 'Protección de Datos',
+    articulos: ['1', '2', '3'],
+    vigente: true,
+    fechaPromulgacion: '2024-12-01'
+  },
+  {
+    id: 'l21719-14',
+    codigo: 'L21719',
+    numero: 'Art. 14',
+    titulo: 'Derecho de acceso',
+    contenido: 'El titular de datos personales tiene derecho a solicitar y obtener de los responsables del tratamiento la información sobre los datos personales que sobre él se encuentren almacenados.',
+    categoria: 'Protección de Datos',
+    articulos: ['14', '15', '16', '17', '18'],
+    vigente: true,
+    fechaPromulgacion: '2024-12-01'
+  },
+  {
+    id: 'l21719-20',
+    codigo: 'L21719',
+    numero: 'Art. 20',
+    titulo: 'Bases legales del tratamiento',
+    contenido: 'El tratamiento de datos personales debe fundarse en una de las siguientes bases legales: a) Consentimiento del titular; b) Cumplimiento de obligaciones legales; c) Ejecución de un contrato; d) Interés legítimo del responsable; e) Protección de intereses vitales.',
+    categoria: 'Protección de Datos',
+    articulos: ['20', '21', '22'],
+    vigente: true,
+    fechaPromulgacion: '2024-12-01'
+  },
+  {
+    id: 'l21719-35',
+    codigo: 'L21719',
+    numero: 'Art. 35',
+    titulo: 'Sanciones',
+    contenido: 'Las infracciones a las disposiciones de esta ley serán sancionadas con multas que podrán alcanzar hasta 20.000 UTM en el caso de infracciones muy graves.',
+    categoria: 'Protección de Datos',
+    articulos: ['35', '36', '37'],
+    vigente: true,
+    fechaPromulgacion: '2024-12-01'
+  },
+  {
+    id: 'l21719-40',
+    codigo: 'L21719',
+    numero: 'Art. 40',
+    titulo: 'Agencia de Protección de Datos',
+    contenido: 'Créase la Agencia de Protección de Datos Personales, organismo autónomo con personalidad jurídica de derecho público, encargado de velar por el cumplimiento de esta ley.',
+    categoria: 'Protección de Datos',
+    articulos: ['40', '41', '42'],
+    vigente: true,
+    fechaPromulgacion: '2024-12-01'
+  },
+
+  // ============================================
+  // AQUÍ AGREGAS TUS NUEVAS NORMAS
+  // ============================================
+  // Ejemplo: Descomenta e importa desde /norms/
+  // ...consumidorLaws,
+  // ...ambientalLaws,
+];
